@@ -139,7 +139,7 @@ fn lazy_init(do_enumerate: bool) -> HidResult<()> {
 
     match *init_state {
         InitState::NotInit => {
-            #[cfg(all(libusb, not(target_os = "freebsd")))]
+            #[cfg(all(libusb, not(any(target_os = "freebsd", target_os = "openbsd"))))]
             if !do_enumerate {
                 // Do not scan for devices in libusb_init()
                 // Must be set before calling it.

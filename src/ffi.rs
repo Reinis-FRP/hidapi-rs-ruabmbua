@@ -42,7 +42,7 @@ extern "C" {
     pub fn hid_open_path(path: *const c_char) -> *mut HidDevice;
     #[cfg(libusb)]
     pub fn hid_libusb_wrap_sys_device(sys_dev: intptr_t, interface_num: c_int) -> *mut HidDevice;
-    #[cfg(all(libusb, not(target_os = "freebsd")))]
+    #[cfg(all(libusb, not(any(target_os = "freebsd", target_os = "openbsd"))))]
     pub fn libusb_set_option(ctx: *mut LibusbContext, option: c_int);
     pub fn hid_write(device: *mut HidDevice, data: *const c_uchar, length: size_t) -> c_int;
     pub fn hid_read_timeout(
